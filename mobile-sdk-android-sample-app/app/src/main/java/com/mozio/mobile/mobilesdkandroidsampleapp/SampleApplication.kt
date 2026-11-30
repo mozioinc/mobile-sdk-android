@@ -1,25 +1,34 @@
 package com.mozio.mobile.mobilesdkandroidsampleapp
 
 import android.app.Application
-import co.touchlab.kermit.Logger
-import co.touchlab.kermit.Severity
 import com.mozio.mobile.android.sdk.ui.MozioSDK
 import com.mozio.mobile.sdk.api.config.ApiKey
-import com.mozio.mobile.sdk.api.config.LogSeverity
+import com.mozio.mobile.sdk.api.config.MozioHttpLogging
+import com.mozio.mobile.sdk.api.config.MozioLogLevel
 import com.mozio.mobile.sdk.api.config.environment.Environment
 
 class SampleApplication: Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // The SDK logs through Kermit but doesn't change its settings: the app sets the minimum severity
-        Logger.setMinSeverity(if (BuildConfig.DEBUG) Severity.Debug else Severity.Info)
         MozioSDK.init(
             application = this,
             environment = Environment.TESTING,
             apiKey = ApiKey("YOUR_MOZIO_API_KEY"),
-            logSeverity = if (BuildConfig.DEBUG) LogSeverity.VERBOSE else LogSeverity.INFO,
+            // Full requests and responses can hold personal data: debug builds only
+            httpLogging = if (BuildConfig.DEBUG) {
+                MozioHttpLogging.FULL
+            } else {
+                MozioHttpLogging.BASIC
+            },
             lightColors = sampleLightColorsConfig,
+            logHandlers = listOf(SampleLogHandler()),
+            // null: the SDK itself writes nothing to Logcat in release builds (SampleLogHandler stands in for your crash reporting)
+            consoleLogLevel = if (BuildConfig.DEBUG) {
+                MozioLogLevel.DEBUG
+            } else {
+                null
+            },
         )
     }
 

@@ -28,17 +28,14 @@ maven("https://jitpack.io") {
 In your `libs.versions.toml`, specify the Mozio SDK version:
 
 ```toml
-mozio-mobile-sdk = "0.10.0"
-kermit = "2.0.8"
+mozio-mobile-sdk = "0.11.0"
 mozio-mobile-sdk-ui = { group = "com.mozio.mobile.android", name = "sdk-ui", version.ref = "mozio-mobile-sdk" }
-kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 ```
 
-Then, include the dependencies in your app's `build.gradle.kts` file:
+Then, include the dependency in your app's `build.gradle.kts` file:
 
 ```kotlin
 implementation(libs.mozio.mobile.sdk.ui)
-implementation(libs.kermit) // to configure the SDK's logs, see Logging
 ```
 
 The SDK is built with Kotlin 2.4, kotlinx-coroutines 1.11 and kotlinx-serialization 1.11: your app needs these versions or newer.
@@ -61,13 +58,22 @@ Replace `YOUR_GOOGLE_MAPS_API_KEY` with your actual Google Maps API key.
 In your `Application` class, inside the `onCreate()` method, initialize the Mozio SDK with the required parameters like:
 
 ```kotlin
-// The SDK logs through Kermit but doesn't change its settings: your app sets the minimum severity
-Logger.setMinSeverity(if (BuildConfig.DEBUG) Severity.Debug else Severity.Info)
 MozioSDK.init(
     application = this,
     environment = Environment.TESTING,
     apiKey = ApiKey("YOUR_MOZIO_API_KEY"),
-    logSeverity = if (BuildConfig.DEBUG) LogSeverity.VERBOSE else LogSeverity.INFO // optional, see Logging
+    // optional, see Logging
+    httpLogging = if (BuildConfig.DEBUG) {
+        MozioHttpLogging.FULL
+    } else {
+        MozioHttpLogging.BASIC
+    },
+    logHandlers = listOf(MyLogHandler()),
+    consoleLogLevel = if (BuildConfig.DEBUG) {
+        MozioLogLevel.DEBUG
+    } else {
+        null
+    },
 )
 ```
 
@@ -78,19 +84,49 @@ Replace `YOUR_MOZIO_API_KEY` with the appropriate apiKey provided by Mozio.
 
 ## 📝 Logging
 
-The SDK logs through [Kermit](https://github.com/touchlab/Kermit)'s global `Logger`, and doesn't change its settings:
-- set the minimum severity in your app with `Logger.setMinSeverity`;
-- to send the SDK's logs to your crash reporting or logging, add your own `LogWriter` with `Logger.addLogWriter` (for Firebase Crashlytics, Kermit provides `CrashlyticsLogWriter` in `co.touchlab:kermit-crashlytics`).
+> **Breaking changes in 0.11.0:**
+> - the SDK logs through its own logger: your app's logging setup doesn't change what the SDK logs, and the SDK doesn't change yours. Use `logHandlers` and `consoleLogLevel` to configure the SDK's logs;
+> - `httpLogging` (`MozioHttpLogging`: `NONE`, `BASIC`, `FULL`) replaces the previous log severity parameter.
 
-`logSeverity` in `MozioSDK.init` sets how much the SDK logs about its HTTP calls:
+Every log line has a `MozioLogLevel` (`VERBOSE` to `ASSERT`), and each destination keeps the lines at or above its own level. Two parameters of `MozioSDK.init` set the destinations:
 
-| `logSeverity` | Logged | Kermit severity |
+- `consoleLogLevel`: the minimum level of the SDK's logs in Logcat, `INFO` by default. `null` logs nothing there. Errors show only their class name and stack trace.
+- `logHandlers`: `MozioLogHandler`s receiving the SDK's logs and unexpected errors, e.g. to forward them to your crash reporting.
+
+```kotlin
+import com.mozio.mobile.sdk.api.config.MozioLogHandler
+import com.mozio.mobile.sdk.api.config.MozioLogLevel
+
+class MyLogHandler : MozioLogHandler {
+    // Read once, in MozioSDK.init
+    override val minimumLevel = MozioLogLevel.INFO
+
+    override fun log(level: MozioLogLevel, tag: String, message: String) {
+        // e.g. add a breadcrumb to your crash reports
+    }
+
+    // Optional: only unexpected errors, logged at ERROR or above
+    override fun record(throwable: Throwable, tag: String, message: String) {
+        // e.g. record a non-fatal, with tag and message as custom keys
+    }
+}
+```
+
+The sample app's [`SampleLogHandler`](app/src/main/java/com/mozio/mobile/mobilesdkandroidsampleapp/SampleLogHandler.kt) writes the SDK's warnings and errors to Logcat with its own tag.
+
+Handlers are called on the thread that logs, possibly from several threads at once: keep them fast and thread-safe. Messages never hold error descriptions, auth headers, tokens or personal data, except the request and response bodies logged at `DEBUG` with `httpLogging = MozioHttpLogging.FULL`: keep handlers that upload what they get above `DEBUG`, or don't use `FULL` with them. `record` gets unexpected errors only (not cancellations, connectivity errors or timeouts), as an error holding nothing but the original's class name as message and its stack trace: no cause, no original error. A handler that throws doesn't break the SDK: what it throws is dropped.
+
+`httpLogging` is a separate setting: it decides which lines the SDK writes about its HTTP calls, not where they go. Those lines then reach Logcat and the handlers like any other, by their level:
+
+| `httpLogging` | Logged | Level |
 |---|---|---|
-| `VERBOSE` | Full requests and responses: use it in debug builds only | Debug |
-| `DEBUG` (default), `INFO` | Method, URL and status | Info |
-| `WARN`, `ERROR`, `ASSERT` | Nothing | - |
+| `FULL` | Full requests and responses (bodies aren't masked: debug builds only) | `DEBUG` |
+| `BASIC` (default) | Method, URL and status | `INFO` |
+| `NONE` | Nothing | - |
 
-HTTP lines show up only if Kermit's minimum severity lets them through.
+HTTP lines reach Logcat and handlers whose level lets them through. At `INFO`, they work as crash report breadcrumbs.
+
+Whatever the level, auth headers are redacted and personal data in URLs is masked.
 
 ---
 
@@ -133,10 +169,13 @@ fun init(
     apiKey: ApiKey,
     shouldDisplayResultsWhileLoading: Boolean = true,
     termsOfServiceUrl: TermsOfServiceUrl = TermsOfServiceUrl("https://www.mozio.com/en-us/terms-of-service"),
-    logSeverity: LogSeverity = LogSeverity.DEBUG,
+    httpLogging: MozioHttpLogging = MozioHttpLogging.BASIC,
     ridesFilterAndSorter: RidesFilterAndSorter = provideRidesFilterAndSorter(),
     lightColors: ColorsConfig = defaultLightColorsConfig,
-    darkColors: ColorsConfig = defaultDarkColorsConfig
+    darkColors: ColorsConfig = defaultDarkColorsConfig,
+    analyticsLogger: AnalyticsLogger = provideNoOpAnalyticsLogger(),
+    logHandlers: List<MozioLogHandler> = emptyList(),
+    consoleLogLevel: MozioLogLevel? = MozioLogLevel.INFO
 )
 ```
 
@@ -146,10 +185,13 @@ fun init(
 - **`apiKey`** *(ApiKey)*: The API key required to authenticate with the Mozio API.
 - **`shouldDisplayResultsWhileLoading`** *(Boolean, optional)*: Determines whether ride results should start being displayed while search is still running. Defaults to `true`.
 - **`termsOfServiceUrl`** *(TermsOfServiceUrl, optional)*: The URL linking to the terms of service. Defaults to Mozio's official terms.
-- **`logSeverity`** *(LogSeverity, optional)*: How much the SDK logs about its HTTP calls, see [Logging](#-logging). Defaults to `DEBUG`.
+- **`httpLogging`** *(MozioHttpLogging, optional)*: How much the SDK logs about its HTTP calls, see [Logging](#-logging). Defaults to `BASIC`. **Breaking:** replaces the previous log severity parameter.
 - **`ridesFilterAndSorter`** *(RidesFilterAndSorter, optional)*: A function that filters and sorts ride results before displaying them. Defaults to no sort/filter logic applied.
 - **`lightColors`** *(ColorsConfig, optional)*: Defines the light theme colors for the SDK. Defaults to Mozio light colors.
 - **`darkColors`** *(ColorsConfig, optional)*: Defines the dark theme colors for the SDK. Defaults to Mozio dark colors.
+- **`analyticsLogger`** *(AnalyticsLogger, optional)*: Receives the SDK's analytics events and screen views, see [Analytics](#-analytics). Defaults to a no-op implementation.
+- **`logHandlers`** *(`List<MozioLogHandler>`, optional)*: Receive the SDK's logs and unexpected errors, e.g. to forward them to your crash reporting, see [Logging](#-logging). Defaults to none.
+- **`consoleLogLevel`** *(MozioLogLevel?, optional)*: The minimum level of the SDK's logs in Logcat, see [Logging](#-logging). Defaults to `INFO`; `null` logs nothing there.
 
 #### Environment Options
 ```kotlin
@@ -165,9 +207,18 @@ data class ApiKey(
 )
 ```
 
-#### Log Severity Levels
+#### HTTP Logging
 ```kotlin
-enum class LogSeverity {
+enum class MozioHttpLogging {
+    NONE, // Nothing
+    BASIC, // Method, URL and status of each call, logged at INFO
+    FULL // Full requests and responses, logged at DEBUG: debug builds only
+}
+```
+
+#### Log Levels
+```kotlin
+enum class MozioLogLevel {
     VERBOSE,
     DEBUG,
     INFO,
@@ -223,7 +274,8 @@ init(
     application = this,
     environment = Environment.TESTING,
     apiKey = ApiKey("my-testing-api-key"),
-    logSeverity = LogSeverity.VERBOSE,
+    httpLogging = MozioHttpLogging.FULL, // debug builds only: bodies can hold personal data
+    consoleLogLevel = MozioLogLevel.DEBUG,
     lightColors = customLightColors,
     darkColors = customDarkColors
 )
@@ -283,10 +335,13 @@ The `onBookingEvent` callback allows handling booking-related events. It reacts 
 
 ```kotlin
 sealed interface BookingEvent {
-    object BookingComplete : BookingEvent // Triggered when the booking is completed
-    object BookingConfirmationClosed : BookingEvent // Triggered when the user closes the booking confirmation screen shown after the booking is complete
+    data class BookingComplete(val bookingNumbers: List<String>) : BookingEvent // Triggered when the booking is complete and the user is on the confirmation screen
+    data object BookingConfirmationClosed : BookingEvent // Triggered when the user closes the booking confirmation screen shown after the booking is complete
 }
 ```
+
+- `BookingComplete`: `bookingNumbers` has the outbound ride's booking number, then the return ride's for a round trip. **Breaking change in 0.11.0:** `BookingComplete` is now a class: match it with `is BookingEvent.BookingComplete`.
+- `BookingConfirmationClosed`: the user closed the confirmation screen, e.g. to close the booking flow.
 
 #### Usage Examples
 ##### 1. Basic Usage Without Back Icon
@@ -308,8 +363,12 @@ SearchRidesScreen(
 SearchRidesScreen(
     onBookingEvent = { event ->
         when (event) {
-            BookingEvent.BookingComplete -> println("Booking completed!")
-            BookingEvent.BookingConfirmationClosed -> println("Booking confirmation closed")
+            is BookingEvent.BookingComplete -> {
+                // e.g. keep event.bookingNumbers to show or track the booking in your app
+            }
+            BookingEvent.BookingConfirmationClosed -> {
+                // e.g. close the booking flow
+            }
         }
     }
 )

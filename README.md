@@ -25,6 +25,7 @@ This folder contains the Maven artifacts for the Mozio Android SDK. These artifa
 To get started with the Mozio Android SDK:
 1. Visit the sample app folder and follow the instructions in its [README](./mobile-sdk-android-sample-app/README.md).
 2. Add the Maven repository to your project as outlined in the sample app instructions.
+3. Initialize the SDK and set up its [logging](./mobile-sdk-android-sample-app/README.md#-logging) and [booking events](./mobile-sdk-android-sample-app/README.md#booking-events).
 
 ---
 
