@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../user-location-usecase/0.11.0/user-location-usecase-0.11.0.module",
+    "group": "com.mozio.mobile",
+    "module": "user-location-usecase",
+    "version": "0.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "user-location-domain",
+          "version": {
+            "requires": "0.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "user-location-data",
+          "version": {
+            "requires": "0.11.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "user-location-usecase-iosArm64Main-0.11.0.klib",
+          "url": "user-location-usecase-iosarm64-0.11.0.klib",
+          "size": 6270,
+          "sha512": "14a3331b930af9253b212c687f6ff18a59a74ad3784de467c3a53a6de65db997ec27f7e4f87c783852a3886bf1d037f1bd8ad69046b60b5d275f323960f2acd1",
+          "sha256": "e45e037318af89eadcbf45819e0f09a4bbb41c04f2537d84b946b93183973160",
+          "sha1": "139ed4522eaa6b5b35e36c75de0e74b2279d54ba",
+          "md5": "6d0f0323206de9188d19985190987f3e"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "user-location-domain",
+          "version": {
+            "requires": "0.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "user-location-data",
+          "version": {
+            "requires": "0.11.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "user-location-usecase-iosarm64-0.11.0-metadata.jar",
+          "url": "user-location-usecase-iosarm64-0.11.0-metadata.jar",
+          "size": 261,
+          "sha512": "8c202be6b630ecf8fa0d3a2a4874fe028ea5b6bb3a55979c46f45029f3dd1fa9caab466afe4e162bdebca7411e199c748bb630554311052d125be8599ab9b0be",
+          "sha256": "ead311e2ce17792990414315bb35e0fe3634eeb29e39c078adf57a8c9932c84b",
+          "sha1": "fb1b8cefe4a7898abd2c92f1c0fc254c3a55f70f",
+          "md5": "0806565ad791c5204730d7a467b268d2"
+        }
+      ]
+    }
+  ]
+}

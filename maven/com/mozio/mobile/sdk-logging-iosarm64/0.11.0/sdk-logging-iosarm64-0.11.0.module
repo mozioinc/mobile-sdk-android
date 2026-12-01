@@ -1,0 +1,107 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../sdk-logging/0.11.0/sdk-logging-0.11.0.module",
+    "group": "com.mozio.mobile",
+    "module": "sdk-logging",
+    "version": "0.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-logging-iosArm64Main-0.11.0.klib",
+          "url": "sdk-logging-iosarm64-0.11.0.klib",
+          "size": 9842,
+          "sha512": "fdd9300e9a8f142e2a17771d70f9bf251115bfe5b74c495fa763d992176c59611215efb180174677b39da4983a817d5a1f3ec9b15a99cca31b3dde8790731b16",
+          "sha256": "13f92f2ebddd6574cdcb568dbac4bb728625db28ff4ada45095732142ce15ed2",
+          "sha1": "2addea9599029b20ed79665dbdfb55c2cf8d0533",
+          "md5": "86ca788495354f0a22e293cefa278079"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-logging-iosarm64-0.11.0-metadata.jar",
+          "url": "sdk-logging-iosarm64-0.11.0-metadata.jar",
+          "size": 261,
+          "sha512": "5f2ed079b36e1def153bbd4f9adb8e78c38914d0b9d2bf0b554030841f6f27cc78ea655e63282adf90185a4a94e7bbef666093156d543b33e2567abe45327c98",
+          "sha256": "ce108cddb0d7fab68bed591fac3f12d9a5b5f50b76f530745ed5d6d8080a0d85",
+          "sha1": "0115eea197713ee5368a7876c299bbdd97f404ce",
+          "md5": "3e5f5d20e84947d8cc8cd81e1010bc6d"
+        }
+      ]
+    }
+  ]
+}

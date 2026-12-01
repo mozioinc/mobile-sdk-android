@@ -1,0 +1,140 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../sdk-logging/0.11.0/sdk-logging-0.11.0.module",
+    "group": "com.mozio.mobile",
+    "module": "sdk-logging",
+    "version": "0.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-logging-release.aar",
+          "url": "sdk-logging-android-0.11.0.aar",
+          "size": 5965,
+          "sha512": "c51d5e80b8e17da5bf65ff8c0d86ef8945afda89ec58858a7e2a071cba669efe8faa4f5432c1991a127b33f2544475208b1ab608d2dd49a6f00c7934348b38a6",
+          "sha256": "f66ac673d1848810e7dbf7f0fbea1890236921705cd89aa7b8f799271f5b9449",
+          "sha1": "96201bd87b04b09e09fbd919ac5d405cf67bd623",
+          "md5": "55e6168192e911d9185f39a72f52c640"
+        }
+      ]
+    },
+    {
+      "name": "releaseRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.8"
+          },
+          "excludes": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-annotations-common"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          },
+          "excludes": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-annotations-common"
+            }
+          ]
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          },
+          "excludes": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-annotations-common"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-logging-release.aar",
+          "url": "sdk-logging-android-0.11.0.aar",
+          "size": 5965,
+          "sha512": "c51d5e80b8e17da5bf65ff8c0d86ef8945afda89ec58858a7e2a071cba669efe8faa4f5432c1991a127b33f2544475208b1ab608d2dd49a6f00c7934348b38a6",
+          "sha256": "f66ac673d1848810e7dbf7f0fbea1890236921705cd89aa7b8f799271f5b9449",
+          "sha1": "96201bd87b04b09e09fbd919ac5d405cf67bd623",
+          "md5": "55e6168192e911d9185f39a72f52c640"
+        }
+      ]
+    }
+  ]
+}

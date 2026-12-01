@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../mobile-sdk-bff/0.11.0/mobile-sdk-bff-0.11.0.module",
+    "group": "com.mozio.mobile",
+    "module": "mobile-sdk-bff",
+    "version": "0.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-http",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mobile-sdk-bff-iosArm64Main-0.11.0.klib",
+          "url": "mobile-sdk-bff-iosarm64-0.11.0.klib",
+          "size": 126261,
+          "sha512": "87abe3e85dc65a66a2b5dad98ffbe9ed4176393f976e0e38b8b82d5706c5567436c47aede7d07c47182f1c0b058e2502aae05cfd85613e4dab04b5c41552b79e",
+          "sha256": "129216bc4368f76098b76af068d8bbe8fb658d268366bc70f91dd7a8eab64b75",
+          "sha1": "ad7ba22c0452f9ef7528567f4d123b121c09e600",
+          "md5": "0bd6f4760af564ce873197efe3761b89"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-http",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mobile-sdk-bff-iosarm64-0.11.0-metadata.jar",
+          "url": "mobile-sdk-bff-iosarm64-0.11.0-metadata.jar",
+          "size": 261,
+          "sha512": "5f2ed079b36e1def153bbd4f9adb8e78c38914d0b9d2bf0b554030841f6f27cc78ea655e63282adf90185a4a94e7bbef666093156d543b33e2567abe45327c98",
+          "sha256": "ce108cddb0d7fab68bed591fac3f12d9a5b5f50b76f530745ed5d6d8080a0d85",
+          "sha1": "0115eea197713ee5368a7876c299bbdd97f404ce",
+          "md5": "3e5f5d20e84947d8cc8cd81e1010bc6d"
+        }
+      ]
+    }
+  ]
+}

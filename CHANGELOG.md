@@ -14,6 +14,17 @@ For each app version, changes can be grouped with the following tags
 
 ## [Unreleased]
 
+## [v0.11.0] - 2026-12-01 10:16:26 Z
+
+### What's new
+- Add `logHandlers` and `consoleLogLevel` to `MozioSDK.init`, to receive and filter the SDK's logs
+- **Breaking:** Kermit's global settings no longer apply to the SDK's logs: use `logHandlers` and `consoleLogLevel` (`INFO` by default)
+- **Breaking:** `logSeverity` is replaced by `httpLogging` (`NONE`, `BASIC`, `FULL`)
+- **Breaking:** `BookingEvent.BookingComplete` is now a class with the booking numbers, outbound first
+
+### Other
+- Update internal dependencies
+
 ## [v0.10.0] - 2026-11-24 08:29:53 Z
 
 ### Other
