@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../sdk-analytics/0.11.1/sdk-analytics-0.11.1.module",
+    "group": "com.mozio.mobile",
+    "module": "sdk-analytics",
+    "version": "0.11.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-analytics-iosArm64Main-0.11.1.klib",
+          "url": "sdk-analytics-iosarm64-0.11.1.klib",
+          "size": 27779,
+          "sha512": "a043c5a82025815a347c83f8c280ec64e358cc789a87c7176db585e1b04230543067abbb432d4319fe4dd752a1b1f2e6f3fa7da91aa16531566795fc02024c66",
+          "sha256": "3390c0f494bbaef7401c1fddca6964eaf1995693b0b09ff523049caf7abb4670",
+          "sha1": "193bc25cc4e074dcdb01c9b15e4ae9d234010b99",
+          "md5": "5f8032c44f4bf6522c9e4f59fb6a2c73"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-analytics-iosarm64-0.11.1-metadata.jar",
+          "url": "sdk-analytics-iosarm64-0.11.1-metadata.jar",
+          "size": 261,
+          "sha512": "633c065a6baaea149892d7720d7c16c37a5dd95b586284c67ebabe253d4c1c30e141d93dfdb3e35ca44a3a29d258eac72a3faf28b3dc9f4d81c0a75fb976149c",
+          "sha256": "b82f5e42fe51586fd9a986b430e98948e0f2b93721304abc8f47f82e1fbc2a15",
+          "sha1": "929cdd0d300f910bf0fe65c2af591c81ff29b729",
+          "md5": "7ff9790bd7118a3b30af010e874ce579"
+        }
+      ]
+    }
+  ]
+}

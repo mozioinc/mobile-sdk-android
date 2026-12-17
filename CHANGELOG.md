@@ -14,6 +14,11 @@ For each app version, changes can be grouped with the following tags
 
 ## [Unreleased]
 
+## [v0.11.1] - 2026-12-17 23:17:05 Z
+
+### Other
+- Internal improvements.
+
 ## [v0.11.0] - 2026-12-01 10:16:26 Z
 
 ### What's new

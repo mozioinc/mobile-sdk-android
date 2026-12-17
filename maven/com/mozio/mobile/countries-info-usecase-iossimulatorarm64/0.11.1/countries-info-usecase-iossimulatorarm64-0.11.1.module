@@ -1,0 +1,149 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../countries-info-usecase/0.11.1/countries-info-usecase-0.11.1.module",
+    "group": "com.mozio.mobile",
+    "module": "countries-info-usecase",
+    "version": "0.11.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "countries-info-domain",
+          "version": {
+            "requires": "0.11.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "countries-info-data",
+          "version": {
+            "requires": "0.11.1"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "countries-info-usecase-iosSimulatorArm64Main-0.11.1.klib",
+          "url": "countries-info-usecase-iossimulatorarm64-0.11.1.klib",
+          "size": 6363,
+          "sha512": "95cf6b996edb5e3e020b2d9e10122adf5ad891397d52dde5e90f5baab09f1f0606d7be9db1d79f91dd7720aba509b9c5fd8027c5dfa56eb4a155c84347a71c84",
+          "sha256": "d701ceb2255952f79ce32ed36e701fef50e1c82806a2cf2e8acde33a6405ffce",
+          "sha1": "84cae9b3d8e2e138394cbe282e7f51625c3e2f63",
+          "md5": "c67e131736d798257bd1820bda666ec7"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "countries-info-domain",
+          "version": {
+            "requires": "0.11.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "countries-info-data",
+          "version": {
+            "requires": "0.11.1"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "countries-info-usecase-iossimulatorarm64-0.11.1-metadata.jar",
+          "url": "countries-info-usecase-iossimulatorarm64-0.11.1-metadata.jar",
+          "size": 261,
+          "sha512": "f92e8435ccfc680d6e597e16220198b978efd9ee904ee36526b81b7f3194ca58ac682d8b626bebc992a8cc1c1de67613ab485d1dbe2896af9ffd04cce62a2e43",
+          "sha256": "31f66427eb5f95246ef085d67112f59a78e043434eb6a13edb130ba07d558b5a",
+          "sha1": "a9cd17c4873f559dc24fcd6a3eb9540c5cdb274d",
+          "md5": "ba85cc29853993f168eb7b4f431f451c"
+        }
+      ]
+    }
+  ]
+}

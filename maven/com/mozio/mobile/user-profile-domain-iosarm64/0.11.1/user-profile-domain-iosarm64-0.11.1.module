@@ -1,0 +1,191 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../user-profile-domain/0.11.1/user-profile-domain-0.11.1.module",
+    "group": "com.mozio.mobile",
+    "module": "user-profile-domain",
+    "version": "0.11.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.2"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "sdk-logging",
+          "version": {
+            "requires": "0.11.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "user-profile-domain-iosArm64Main-0.11.1.klib",
+          "url": "user-profile-domain-iosarm64-0.11.1.klib",
+          "size": 25575,
+          "sha512": "d2002d84268fb649cb991cdf9d85ef3ee1ca9353e9f83911407a04a13962131746257213d8af78ebca3115c23324272154c024cd35f6248a93296918883eed24",
+          "sha256": "693e2f9f4fea9e6074f4eca7a0a878787f350e00d332d841f60c3be78b1555ad",
+          "sha1": "90fb23459ae42c9093efc38f8969eabf1b71f1aa",
+          "md5": "b4d492c9601f4b32fc7c477f179b0c1c"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.2"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "sdk-logging",
+          "version": {
+            "requires": "0.11.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "user-profile-domain-iosarm64-0.11.1-metadata.jar",
+          "url": "user-profile-domain-iosarm64-0.11.1-metadata.jar",
+          "size": 261,
+          "sha512": "f66e7a0687a36109d6f0f1d78c8e1e447b61caceaf6abf159cce7a5d270bd5580dbea8862ef378faa992b315ae712546ae0ae3aedb4d1c7e5a6a4d769e064c08",
+          "sha256": "3ac2cf0742f4f53f78fbefdd29c24f39b140fd8d7c9034c2fdc0bd6510960d91",
+          "sha1": "34e4fc5047bd67a14aaae0d81da470efca2d3fde",
+          "md5": "b05a8311a8f6854c0eb2e6685d5fb89e"
+        }
+      ]
+    }
+  ]
+}
