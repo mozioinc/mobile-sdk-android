@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../amenities-usecase/0.11.2/amenities-usecase-0.11.2.module",
+    "group": "com.mozio.mobile",
+    "module": "amenities-usecase",
+    "version": "0.11.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "amenities-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "amenities-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "amenities-usecase-iosSimulatorArm64Main-0.11.2.klib",
+          "url": "amenities-usecase-iossimulatorarm64-0.11.2.klib",
+          "size": 6311,
+          "sha512": "bba5d94c1e46b491f76668bd3b319aa922ff75d8755d9b1aaa115a49a0907c39dede540651d8b02ca7076a2f7ffdffb963747dca2be5d8ba5b012795b6a09717",
+          "sha256": "66982c0c861df66970cadc3342b014bf1063327dd518c73d375b110d3f383d49",
+          "sha1": "8275a3740eb3fa966b8f2ba056a838d8792fd30a",
+          "md5": "a4d070fca4acf2d55197314a9ab0bbb5"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "amenities-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "amenities-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "amenities-usecase-iossimulatorarm64-0.11.2-metadata.jar",
+          "url": "amenities-usecase-iossimulatorarm64-0.11.2-metadata.jar",
+          "size": 261,
+          "sha512": "9f3eef9a1842d6b7e8a762de34b1289211516f68f270bf5ec6d2afdf3cda65aacbf3029e2a602789a201b9e86675593012b4b27f9d35b97b6a14884141108390",
+          "sha256": "3bc46debac79a981b9d4effa23515fdfffc9c84f8e9cea02d027d39367449d30",
+          "sha1": "7b23fec98b63906e1312d1e54307ff20b5ed0062",
+          "md5": "0a702bcaafb6c145ba7a1941931a4c8e"
+        }
+      ]
+    }
+  ]
+}

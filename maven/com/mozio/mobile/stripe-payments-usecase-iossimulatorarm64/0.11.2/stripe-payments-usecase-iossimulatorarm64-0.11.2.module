@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../stripe-payments-usecase/0.11.2/stripe-payments-usecase-0.11.2.module",
+    "group": "com.mozio.mobile",
+    "module": "stripe-payments-usecase",
+    "version": "0.11.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "stripe-payments-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "stripe-payments-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "stripe-payments-usecase-iosSimulatorArm64Main-0.11.2.klib",
+          "url": "stripe-payments-usecase-iossimulatorarm64-0.11.2.klib",
+          "size": 6388,
+          "sha512": "024fb51f3631b3274fb005c65f971ef74e8e7c15b8ca19cb84d70ae8d13bf5976506d65754eecebcf23efdb97b9b6d1c769886a77bd2e649a82e20260ce2d994",
+          "sha256": "ca0d03ed6fb1c07e53897534fe3d2b1461d4992f8660a87fb49662f12be11e24",
+          "sha1": "2734a9b3c9fce28d134022dc33a160a855a4c8bf",
+          "md5": "21e6aa5ed50862ab3f0a5a664d784c37"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "stripe-payments-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "stripe-payments-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "stripe-payments-usecase-iossimulatorarm64-0.11.2-metadata.jar",
+          "url": "stripe-payments-usecase-iossimulatorarm64-0.11.2-metadata.jar",
+          "size": 261,
+          "sha512": "31294c62f5890e92d70a3fb47a08ef9ffc4f5632710a39c3d3cfd3a3c02d112ba5168a432c16a02076c64a48e1f9ad3b9f047d4457a6d13c82161ff59c747632",
+          "sha256": "402a1bbe4a244e918526d72818a92e666fd18285c5dd977bcd6ed68126d992d8",
+          "sha1": "bee3fe5497207b7173b4c6c191dd15f5f550ed41",
+          "md5": "3b123ced41fa8081de3df116728bc347"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../sdk-di/0.11.2/sdk-di-0.11.2.module",
+    "group": "com.mozio.mobile",
+    "module": "sdk-di",
+    "version": "0.11.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-di-iosSimulatorArm64Main-0.11.2.klib",
+          "url": "sdk-di-iossimulatorarm64-0.11.2.klib",
+          "size": 8622,
+          "sha512": "b49b5991c54d4464b899a3720a73e94f521273edb67b56b8a636405ca2ba7f5ebf4d792c6fc4bd3df57c9d837288ebdfd7704d90fef64787b7abe3d20d148911",
+          "sha256": "7f82e5f614b7256376b4d0fb64944f0db825a62af2715acb04950e8a3ac1a466",
+          "sha1": "0f9a1fa58353bb809900dfb64e8c878c339bed35",
+          "md5": "5d857cff74510eb10c35eef75269288f"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-di-iossimulatorarm64-0.11.2-metadata.jar",
+          "url": "sdk-di-iossimulatorarm64-0.11.2-metadata.jar",
+          "size": 261,
+          "sha512": "ca462db2104cb9962a90b25a2266fae8b34e5009d413951fa91bc9324fac3f79f60335f5fa435e7c6c8a7ede1e44a200409be93eb5f2fcfad724b0b59085c00e",
+          "sha256": "170aa1dde5fa31e096b2bd406e080aacbc71ac499e5bb70aebfe3caa1c178910",
+          "sha1": "c25f9d8457af9b714ddec065135c9b28792ea50a",
+          "md5": "18ab4136807dac8c317f49be290d1f74"
+        }
+      ]
+    }
+  ]
+}

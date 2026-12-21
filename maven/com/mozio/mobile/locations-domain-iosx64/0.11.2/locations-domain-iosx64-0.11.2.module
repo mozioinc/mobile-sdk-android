@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../locations-domain/0.11.2/locations-domain-0.11.2.module",
+    "group": "com.mozio.mobile",
+    "module": "locations-domain",
+    "version": "0.11.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "locations-domain-iosX64Main-0.11.2.klib",
+          "url": "locations-domain-iosx64-0.11.2.klib",
+          "size": 32820,
+          "sha512": "a35918cec944e50768a534088708246b53e04273ad24f8785c8a2e170c1102f1347e45729624c162b1f46f4b1cab5b17572a511cf10b4ef4fffb77b89f9967c2",
+          "sha256": "11f996f110aef5484dc7747000919e8aa64928f51eacecbd5c8afb52b7ce224c",
+          "sha1": "87d1e7ca50a59b24bc5a9ca3a032f87a163fcd9b",
+          "md5": "80945df017928a56124e5175904f3b26"
+        }
+      ]
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-common",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-coroutines",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "locations-domain-iosx64-0.11.2-metadata.jar",
+          "url": "locations-domain-iosx64-0.11.2-metadata.jar",
+          "size": 261,
+          "sha512": "31a0689d2ff8b03beed23413c1f9a93a0eff66f453d16b296d3f3abbb86280e70ebd5482922447ce4245aeb145f934622d3b26c3c1673e7913d00c77a1f9de68",
+          "sha256": "6a68faa99a18c25065e8a9268aedca09da56a29e779f8858aea1b2c5d6382aaa",
+          "sha1": "7b4b1953c3ef8a17d1069bc3c07238cd2e460020",
+          "md5": "0e35b04b7fb99622847df4a39f5c6e6a"
+        }
+      ]
+    }
+  ]
+}

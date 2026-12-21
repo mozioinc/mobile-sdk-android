@@ -1,0 +1,149 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../searched-locations-history-usecase/0.11.2/searched-locations-history-usecase-0.11.2.module",
+    "group": "com.mozio.mobile",
+    "module": "searched-locations-history-usecase",
+    "version": "0.11.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "searched-locations-history-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "searched-locations-history-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "searched-locations-history-usecase-iosX64Main-0.11.2.klib",
+          "url": "searched-locations-history-usecase-iosx64-0.11.2.klib",
+          "size": 6369,
+          "sha512": "80cb993e1af3453bbef51c7acefaf94fc011a6619444897c019c28ff62e1376502efe27ca38e22ffbcbbcbd4bdf16f9cfe4c6cb4b72affe568fddf47ad0aef3a",
+          "sha256": "59a80b9d40f0375b4f031e8269293b0f395e28d660123fe70f333b69e2b523d5",
+          "sha1": "da28578d7fca6c8f4bb542e975b64fdca6b06e8a",
+          "md5": "7f5e8a480840395ef3f362aaafd5f4ca"
+        }
+      ]
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.mozio.mobile",
+          "module": "searched-locations-history-domain",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.1.1"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "core-util",
+          "version": {
+            "requires": "0.30.0"
+          }
+        },
+        {
+          "group": "com.mozio.mobile",
+          "module": "searched-locations-history-data",
+          "version": {
+            "requires": "0.11.2"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-core"
+        }
+      ],
+      "files": [
+        {
+          "name": "searched-locations-history-usecase-iosx64-0.11.2-metadata.jar",
+          "url": "searched-locations-history-usecase-iosx64-0.11.2-metadata.jar",
+          "size": 261,
+          "sha512": "805de13d9be74ba176175bab45f3b1bea26fb48fb530b53c5d79f663f8e3b960958fdb10db6d008b215fd78aa942cf3521e4b4dae2ecb3fcc5e6399226c11de8",
+          "sha256": "9fb79948406102e3f56bb54b847c60d805f72fb2b6702692f41faff5cd92528c",
+          "sha1": "63273617d2295b1c725610869a0deda1b1d43d04",
+          "md5": "99575a7c39026f05a3966fda25f911ef"
+        }
+      ]
+    }
+  ]
+}
